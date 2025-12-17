@@ -22,12 +22,31 @@ You can update the `./index.css` or create new `.css` files and import them into
 
 Add more files into your `./src/components` or styles folder as you need them and import them into your current files as needed.
 
-💡Note: There is an example using the Context API inside `pages/demo.js`;
+💡Note: There is an example using the Context API inside `src/hooks/useGlobalReducer.jsx` and the `Contacts` feature in `src/pages/Contacts.jsx`.
 
 ### Pages
 
 Add more files into your `./js/pages` and import them in `./routes.jsx`.
 Each page must match at least one route inside `routes.jsx`
+
+---
+
+## Contact List App 🔧
+
+This project includes a small Contact List feature built using **Context.API** and the live [4Geeks playground Contact API](https://playground.4geeks.com/contact/docs).
+
+- Routes added:
+  - `/contacts` — List all contacts for the configured agenda
+  - `/contacts/new` — Create a new contact
+  - `/contacts/:id` — Edit an existing contact
+
+- Default agenda slug: **Kevin** (you can change the default in `src/services/contactService.js` by editing `DEFAULT_AGENDA`).
+
+Notes:
+- The app uses the OpenAPI endpoints under `/contact/agendas/{slug}/contacts`.
+- The form maps `Full name` → `name` when creating/updating contacts.
+
+---
 
 ### Centralized Store with useReducer
 
@@ -39,7 +58,7 @@ The file `./src/store.js` has a default structure for the store, we encourage yo
 + Read more about [implementing a global state with Context API](https://4geeks.com/lesson/context-api)
 + Read more about [react hooks](https://content.breatheco.de/lesson/react-hooks-explained)
 
-The store `Provider` for this context is already set on `./src/main.jsx`. You can access the store from any component using the `useGlobalReducer` hook to get the `store` and `dispatcher`. Check `/views/demo.js` to see a demo. Here is a smaller sample:
+The store `Provider` for this context is already set on `./src/main.jsx`. You can access the store from any component using the `useGlobalReducer` hook to get the `store` and `dispatcher`. See `src/hooks/useGlobalReducer.jsx` and `src/pages/Contacts.jsx` for examples. Here is a smaller sample:
 
 ```jsx
 import useGlobalReducer from "./src/hooks/useGlobalReducer";
